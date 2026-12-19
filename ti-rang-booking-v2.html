@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#38261e">
+<title>Ti-răng Cafe &amp; Brunch · Đặt bàn</title>
+<meta name="description" content="Chọn ngày, giờ và bàn còn trống tại Ti-răng Cafe & Brunch.">
+<style>
+:root{--ink:#39291f;--sub:#756555;--brown:#714329;--line:#e5dbcb;--paper:#fffefa;--bg:#f7f3eb;--green:#315d46;--sage:#e6f0e4;--red:#9b3f32;--font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--display:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font);-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+button,a,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;padding:0;font-weight:600;transition:background-color .16s,border-color .16s,color .16s}
+button:disabled{cursor:not-allowed}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible,.date-wrap:focus-within{outline:3px solid #ac6c29;outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+svg{display:block}
+.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.defs,.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+.wrap{width:min(1200px,100% - 72px);margin:auto}
+header{background:#39271f;color:#fff5df}
+.bar,.logo,nav,.hotline,.page-title,.steps,.steps li,.fields,.control,.map-head,.time-top,.legend,.legend span,.counter>div,.seg,.aside-note,.textbtn,.filters,.admin-row,.row-actions{display:flex;align-items:center}
+.bar{min-height:80px;gap:48px}
+.logo{gap:12px;white-space:nowrap;color:#ecc48c}
+.logo span{color:#fff1d5;font:600 1.65rem/1.15 var(--display);letter-spacing:.075em;text-align:center}
+.logo small{display:block;color:#eacba1;letter-spacing:.19em;font:600 .625rem/1.6 var(--font);letter-spacing:.2em}
+nav{gap:26px;height:inherit;align-self:stretch;margin-left:auto}
+nav button{position:relative;height:100%;padding:0 4px;color:#e1cfbc;font-size:.94rem}
+nav button[aria-current],nav button:hover{color:#ffe6b9}
+nav button[aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:#edbe83}
+.hotline{gap:10px;padding-left:29px;border-left:1px solid #765741;font-size:.96rem;letter-spacing:.03em;font-weight:550}
+.hotline .i{color:#f0c488}
+.page-title,.map-head,.time-top{justify-content:space-between;gap:12px}
+.page-title{margin:29px 0 24px}
+h1,h2{font-family:var(--display);letter-spacing:-.025em;line-height:1.2;font-weight:600}
+h1{font-size:clamp(1.9rem,3.05vw,2.45rem)}
+h2{font-size:1.55rem}
+.steps{list-style:none;padding:0;font-weight:550;color:var(--sub);font-size:.9rem;gap:13px}
+.steps li{gap:8px}
+.steps li+li:before{content:"";width:clamp(16px,3vw,50px);height:1px;background:#cdc2b2;margin-right:5px}
+.steps span{display:grid;place-items:center;border-radius:100%;border:1px solid #cfc3b1;width:27px;height:27px;font:600 .84rem var(--font)}
+.steps [aria-current]{color:var(--brown);font-weight:700}
+.steps [aria-current] span{background:var(--brown);border-color:var(--brown);color:#fffaf1}
+.steps .done span,.seal{background:var(--green);color:white;border-color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,2.24fr) minmax(310px,1fr);gap:24px;align-items:start}
+.panel{padding:24px;background:var(--paper);border-radius:18px;border:1px solid var(--line);box-shadow:0 3px 12px #39271f06,0 1px 3px #39271f03;min-width:0}
+.panel+.panel{margin-top:20px}
+label,.field-label{display:block;font-size:.94rem;font-weight:630;line-height:1.4}
+label{margin-bottom:9px}
+label b{color:var(--red)}
+.fields{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.fields>div,.filters>div,#selectStep{min-width:0}
+.control,input:not([type=checkbox]),select,textarea{display:block;width:100%;appearance:none;-webkit-appearance:none;background:white;border:1px solid #d8cdbd;border-radius:10px;padding:11px 14px;min-height:48px;line-height:1.4}
+.control{display:flex;position:relative;gap:13px;font-weight:550}
+.control .i,.selectwrap .i{color:var(--brown)}
+.date-wrap{cursor:pointer}
+.date-wrap .drop{margin-left:auto;width:16px}
+.date-wrap #date{position:absolute;inset:0;margin:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+#date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.counter{justify-content:space-between;padding:0 6px;gap:0}
+.counter button{border-radius:7px;background:#f6f1e8;width:35px;height:35px}
+.counter button:disabled{opacity:.4}
+.counter #guests{font-weight:600;width:2.2ch;min-height:34px;padding:0;text-align:center;background:transparent;border:none;appearance:textfield;-moz-appearance:textfield}
+#guests::-webkit-inner-spin-button,#guests::-webkit-outer-spin-button{appearance:none;margin:0}
+.time-top{margin:20px 0 12px}
+.seg{border-radius:9px;background:#f4eee4;padding:3px;gap:2px}
+.seg button{font-size:.89rem;border-radius:7px;padding:6px 17px;color:var(--sub);font-weight:550}
+.seg button[aria-pressed="true"]{background:white;box-shadow:0 1px 4px #452c2026;color:var(--brown);font-weight:700}
+.seg button:disabled{color:#a99e8e;text-decoration:line-through}
+#time{display:grid;grid-template-columns:repeat(var(--slots),1fr);gap:8px}
+#time button{min-height:42px;font-variant-numeric:tabular-nums;font-size:.91rem;font-weight:580;border-radius:9px;background:#fffefc;border:1px solid #dacebd}
+#time button[aria-pressed=true],.primary{color:white;background:var(--brown);border-color:var(--brown)}
+#time button:disabled{color:#a19484;background:#f6f3ed;text-decoration:line-through;border-color:#e8e0d4}
+#timeNote,#mapInfo,#adminInfo{font-size:.9rem;color:var(--sub)}
+#timeNote{margin-top:12px}
+#timeNote a,#mapInfo a,.alert a{color:var(--brown);text-decoration:underline}
+select{padding-right:38px;cursor:pointer}
+.selectwrap{position:relative}
+.selectwrap .i{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:17px}
+#areaPref{min-height:39px;padding:8px 36px 8px 13px;font-size:.9rem;font-weight:550}
+.legend{flex-wrap:wrap;gap:10px 24px;font-size:.88rem;color:#5d5144;margin:16px 0}
+.legend span{gap:8px}
+.legend i{display:grid;place-items:center;width:16px;height:16px;background:var(--top);border:1.5px solid var(--rim);color:white;border-radius:5px}
+.legend .i{width:13px;height:13px}
+#mapInfo{margin:4px 0 12px;color:var(--green);font-weight:550}
+#mapAlert{margin:0 0 12px}
+#floorPlan{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:14px 12px}
+.area{position:relative;grid-column:span 6;border:1px solid #e4dacc;border-radius:12px;padding:11px 7px 13px;background:#faf8f2}
+.area[data-zone="1"]{grid-column:span 12}
+.area[data-zone="2"]{grid-column:span 7}
+.area[data-zone="3"]{grid-column:span 4}
+.area[data-zone="4"]{grid-column:span 7}
+.area[data-zone="5"],#floorPlan.filtered .area{grid-column:1/-1}
+.area h3{text-align:center;font-size:.9rem;font-weight:640;margin:0 0 7px;color:#6e533f}
+.tables{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:5px 0}
+.table,.legend i{--top:#e6f0e2;--rim:#6c9070;--chair:#a8c1a2;--fg:#285238}
+.table.selected,.legend i.chosen{--top:#2f6247;--rim:#244932;--chair:#497b5d;--fg:white}
+.table.unavailable,.legend i.busy{--top:repeating-linear-gradient(135deg,#f6e2d9 0px 4px,#eac9bd 4px 6px);--rim:#bf7c6b;--chair:#deb0a2;--fg:#853929}
+.table.insufficient,.legend i.small{--top:#eeebe6;--rim:#b9b6ac;--chair:#d6d3cb;--fg:#6d6964}
+.table{width:var(--seat-width,16.66%);max-width:100px;min-width:58px;min-height:78px;isolation:isolate;position:relative;border-radius:10px;user-select:none}
+.table .top{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2;position:relative;width:49px;height:49px;border-radius:50%;color:var(--fg);background:var(--top);border:1.5px solid var(--rim);box-shadow:0 2px 1px #3b372013;transition:transform .14s}
+.table strong{font-size:.92rem;font-weight:750}
+.table small{font-size:.757rem;font-weight:500}
+.table[data-cap="4"] .top,.table[data-cap="6"] .top{border-radius:10px;width:48px;height:46px}
+.table[data-cap="6"] .top{width:58px}
+.table .chairs{position:absolute;inset:0;z-index:-1}
+.chairs:before,.chairs:after,.sides:before,.sides:after{content:"";position:absolute;width:23px;height:6px;border:1px solid var(--rim);background:var(--chair);border-radius:5px 5px 2px 2px;top:-10px;left:50%;transform:translateX(-50%)}
+.chairs:after{bottom:-10px;top:auto;transform:translateX(-50%) rotate(180deg)}
+.sides:before,.sides:after{left:-10px;top:50%;transform:translateY(-50%);width:6px;height:23px;border-radius:5px 2px 2px 5px}
+.sides:after{left:auto;right:-10px;transform:translateY(-50%) rotate(180deg)}
+.table[data-cap="6"] .chairs:before,.table[data-cap="6"] .chairs:after{width:18px;left:26%;box-shadow:27px 0 0 -1px var(--chair),27px 0 0 var(--rim)}
+.table[data-cap="6"] .chairs:after{left:74%}
+.table .mark{display:none;position:absolute;width:19px;height:19px;right:-7px;top:-7px;border-radius:50%;border:1.7px solid white;color:white;background:var(--green)}
+.mark .i{width:15px;height:15px}
+.selected .mark,.unavailable .mark{display:grid;place-items:center}
+.unavailable .mark{background:var(--red)}
+.table.muted{opacity:.55}
+#floorPlan.filtered .table{width:16.66%}
+@media(hover:hover){
+ .table:not(:disabled):hover .top{transform:translateY(-2px);box-shadow:0 0 0 4px #48704420}
+ #time button:not(:disabled):hover{border-color:var(--brown)}
+ .counter button:not(:disabled):hover,.light:hover{background:#e8dcca}
+ .primary:not(:disabled):hover{background:#58331e}
+}
+#ticket{position:sticky;top:20px}
+.slip{overflow:hidden;padding:0}
+.art{width:100%;height:auto;display:block;border-bottom:1px solid #e6d6bd}
+.ticket-body{padding:19px 25px 21px}
+.ticket-body h2,.receipt{text-align:center}
+dl{margin-top:16px;display:grid;gap:13px}
+dl>div,dt{display:flex;align-items:center;gap:9px}
+dl>div{justify-content:space-between}
+dt{font-size:.91rem;color:var(--sub);flex:none}
+dt .i{width:18px;height:18px}
+dd{font-size:.94rem;text-align:right;overflow-wrap:anywhere;font-weight:630}
+dd.unset{font-style:italic;color:var(--sub);font-weight:400}
+.perforation{position:relative;margin:23px 0;border-top:1.5px dashed #d7c8b4}
+.perforation:before,.perforation:after{content:"";position:absolute;top:-11px;left:-37px;width:20px;height:20px;border:1px solid var(--line);background:var(--bg);border-radius:100%}
+.perforation:after{left:auto;right:-37px}
+.primary,.light,.danger{border-radius:10px;padding:12px 21px;min-height:47px}
+.primary{width:100%;font-weight:650}
+.primary:disabled{background:#e8e0d2;color:#756957}
+#nextHint,#ticketHint{font-size:.89rem;line-height:1.4;color:var(--sub);text-align:center}
+#nextHint{margin-top:11px}
+.aside-note{align-items:flex-start;gap:9px;padding:17px 9px 0;font-size:.88rem;line-height:1.6;color:var(--sub)}
+.aside-note .i{margin-top:2px}
+.light,.danger{font-size:.94rem;background:#f1ebe0;color:#684027}
+.danger{color:var(--red);background:#f8e5df}
+.textbtn{display:inline-flex;color:var(--brown);font-size:.94rem;gap:7px;font-weight:630}
+.contact{grid-template-columns:1fr 1fr;margin:24px 0 19px}
+textarea{resize:vertical}
+.policy,.mobile-summary,.note,.alert{padding:14px 16px;background:#f5efe3;color:#65513f;border-radius:10px;font-size:.93rem;line-height:1.55}
+.policy,.alert,.agree{margin-top:20px}
+.note{background:#efe6d5;margin-top:16px}
+.alert{background:#f9e9e3;color:#8c3426}
+.agree{display:flex;align-items:flex-start;gap:10px;font-weight:500;cursor:pointer}
+#agree{width:20px;height:20px;margin:1px 0;flex:none;accent-color:var(--green)}
+#send{margin-top:20px}
+input[aria-invalid=true],textarea[aria-invalid=true]{outline:2px solid var(--red)}
+.receipt{max-width:525px;margin:auto;padding:31px 25px;overflow:hidden}
+.receipt .textbtn{margin-top:19px}
+.seal{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 20px;border-radius:50%}
+.seal .i{width:30px;height:30px}
+#resultMsg,#adminInfo{margin-top:10px;color:var(--sub)}
+.code{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 13px;padding:13px;background:#f6f0e4;border-radius:11px;margin:20px auto;font-size:.93rem}
+.code strong{letter-spacing:.04em;font-size:1.05rem}
+.pill{font-size:.875rem;font-weight:600;color:#86530e;background:#f9e9bd;padding:4px 10px;display:inline-block;border-radius:20px}
+.pill.confirmed{color:var(--green);background:var(--sage)}
+.pill.cancelled{color:var(--sub);background:#ece7df}
+.mobile-summary,#mobileBar{display:none}
+.filters,.admin-row,.row-actions{gap:14px;flex-wrap:wrap}
+.filters{align-items:end}
+.filters>div{flex:1;min-width:170px}
+.admin-row{justify-content:space-between;padding:19px 0;border-top:1px solid var(--line);margin-top:14px}
+.admin-row h3{font-size:1.05rem;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.admin-row>div{min-width:0;overflow-wrap:anywhere}
+.admin-row p{margin-top:7px;white-space:pre-wrap}
+.admin-row .extra{color:var(--sub);font-size:.9rem}
+.row-actions{gap:9px}
+.row-actions button{width:auto}
+footer.wrap{padding:32px 0;text-align:center;font-size:.76rem;color:var(--sub);letter-spacing:.11em;font-weight:550}
+footer span{margin:0 5px}
+@media(max-width:1190px){
+ .wrap{width:calc(100% - 44px)}.layout{gap:18px}.panel:not(.slip,.receipt){padding:20px}
+ #time{grid-template-columns:repeat(var(--compact),1fr)}
+ #floorPlan{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .area,.area[data-zone="1"],.area[data-zone="2"],.area[data-zone="3"],.area[data-zone="4"]{grid-column:span 3}
+ .area[data-zone="5"]{grid-column:span 3}
+ .area[data-zone="1"] .table,.area[data-zone="5"] .table{width:33.33%}
+ #floorPlan:not(.filtered) .area[data-zone="1"],#floorPlan:not(.filtered) .area[data-zone="5"]{grid-row:span 2;grid-column:4/-1;display:flex;flex-direction:column}
+ #floorPlan:not(.filtered) .area[data-zone="1"]{grid-row:1/3}
+ #floorPlan:not(.filtered) .area[data-zone="5"]{grid-row:3/5}
+ .area .tables{flex:1}
+ #floorPlan.filtered .table{width:14%}
+ .table{min-width:68px}
+ .bar{gap:30px}.ticket-body{padding-left:22px;padding-right:22px}
+ .legend{gap:10px 16px}
+}
+@media(max-width:980px){
+ .wrap{width:calc(100% - 32px)}.layout{gap:14px;grid-template-columns:minmax(0,1fr) 290px}
+ .bar{gap:25px}nav{gap:16px}.hotline{padding-left:19px}
+ .steps{font-size:.84rem;gap:8px}.steps li+li:before{width:16px}
+ .fields{gap:13px;grid-template-columns:1.2fr 1fr}
+ .contact{grid-template-columns:1fr}
+ .date-wrap{padding:10px;gap:9px}
+ .date-wrap .drop{display:none}
+ .date-wrap span{font-size:.95rem}
+ .legend{gap:9px 13px;font-size:.84rem}
+ .legend span{gap:5px}
+ #time{grid-template-columns:repeat(var(--compact),1fr)}
+ #floorPlan{grid-template-columns:1fr}
+ #floorPlan .area[data-zone]{grid-column:1/-1!important;grid-row:auto!important}
+ #floorPlan .table{min-width:68px;width:var(--seat-width)}
+ .area[data-zone="5"] .table{min-width:58px!important}
+}
+@media(max-width:825px){
+ .wrap{width:min(690px,100% - 28px)}.bar{min-height:68px;gap:16px}
+ .page-title{margin:23px 0 18px;align-items:flex-start;flex-direction:column;gap:14px}
+ .layout{display:block}#ticket{display:none}
+ .steps{gap:10px;font-size:.9rem}.steps li+li:before{width:clamp(12px,6vw,40px)}
+ .hotline{border:0;padding:0}.hotline span{display:none}
+ .hotline,.hotline .i{width:22px;height:22px}
+ .logo{gap:6px}.logo svg{width:41px;height:41px}.logo span{font-size:1.4rem}.logo small{font-size:.55rem}
+ .date-wrap .drop{display:block}.fields{gap:16px}
+ .contact{grid-template-columns:1fr 1fr}
+ .mobile-summary{display:block;margin-top:15px}
+ #mobileBar{display:flex;position:fixed;left:0;bottom:0;right:0;padding:12px max(15px,(100% - 690px)/2) calc(12px + env(safe-area-inset-bottom));background:var(--paper);align-items:center;justify-content:space-between;border-top:1px solid var(--line);box-shadow:0 -4px 20px #2a191014;z-index:5;gap:8px}
+ #mobileBar .primary{width:auto;min-width:123px}
+ #mobileBar strong,#mobileBar span{display:block}
+ #mobileBar strong{font-size:.94rem}#mobileBar span{color:var(--sub);font-size:.86rem}
+ body.choosing{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .admin-row{align-items:flex-start}#floorPlan .area .table{min-width:76px}
+ #floorPlan .area[data-zone="5"] .table{min-width:60px}
+ .legend{gap:12px 18px;font-size:.88rem}
+ .legend span{gap:7px}
+}
+@media(max-width:570px){
+ .wrap{width:calc(100% - 24px)}.bar{min-height:64px;gap:12px}
+ nav{gap:9px}nav button{font-size:.875rem;padding:0 2px}nav .i{display:none}
+ .logo>svg{width:34px}.logo span{font-size:1.22rem}.logo small{font-size:.49rem}
+ h1{font-size:1.77rem}h2{font-size:1.32rem}
+ .page-title{margin:18px 2px 16px;gap:12px}.steps{gap:6px;font-size:.82rem;white-space:nowrap}.steps li{gap:5px}.steps span{width:23px;height:23px;font-size:.76rem}.steps li+li:before{width:clamp(8px,4vw,21px);margin-right:1px}
+ .panel:not(.slip,.receipt){padding:16px 14px;border-radius:14px}.panel+.panel{margin-top:14px}
+ .fields{grid-template-columns:1.14fr 1fr;gap:10px}.contact{grid-template-columns:1fr;gap:16px}
+ .control{min-height:46px}.date-wrap{font-size:.92rem;gap:7px;padding:9px}
+ .date-wrap .drop{display:none}.date-wrap span{font-size:.9rem}
+ .counter{padding:0 4px;font-size:.93rem}.counter button{height:33px;width:30px}
+ .counter #guests{width:2ch}
+ .time-top{margin:14px 0 10px}.seg button{padding:6px 12px;font-size:.86rem}
+ #time{grid-template-columns:repeat(4,1fr);gap:7px}
+ #time button{min-height:40px;font-size:.9rem}
+ .legend{gap:8px 9px;font-size:.79rem;justify-content:space-between;margin:13px 0}
+ .legend i{width:13px;height:13px;border-radius:4px}.legend span{gap:4px}
+ #areaPref{font-size:.875rem}
+ #mapInfo{font-size:.85rem}
+ #floorPlan .area .table{width:33.33%;min-width:71px}
+ #floorPlan .area[data-zone="5"] .table{width:25%}
+ #floorPlan .area[data-zone="3"] .table{width:45%}
+ .receipt{padding:25px 18px}.receipt .code{flex-direction:column}.code strong{font-size:1.2rem}
+ .perforation:after{right:-30px}.perforation:before{left:-30px}
+ .filters>*{flex:1}
+ .policy,.alert,.note{font-size:.9rem;padding:12px}
+}
+@media(max-width:385px){
+ .counter span,.hotline{display:none}.date-wrap{padding:8px;justify-content:center}.date-wrap .i{width:16px}
+ .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.86rem}
+ .steps{gap:5px;font-size:.78rem}.steps li+li:before{width:8px}
+ .seg button{padding:6px 9px}
+ #mobileBar .primary{min-width:102px;padding:11px 15px}
+ #mobileBar span{font-size:.8rem}.map-head{gap:6px}h2{font-size:1.25rem}
+ #areaPref{font-size:.85rem;padding-left:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:350px){
+ .steps{width:100%;justify-content:space-between;gap:3px}
+ .steps li+li:before{display:none}
+ .steps li{gap:4px}
+ .steps span{width:20px;height:20px}
+ .logo>svg{display:none}
+ .time-top{gap:6px}
+ #areaPref{padding:7px 26px 7px 8px}
+ .map-head .selectwrap .i{right:7px}
+}
+@media(max-width:825px){
+ .mobile-summary{white-space:pre-line}
+ .counter #guests,.date-wrap #date{font-size:1rem}
+}
+#boot a,.note a{display:inline-block;text-decoration:underline;font-weight:650;color:#66391e}
+#nextDay{margin-left:8px;font-weight:600;color:var(--brown);text-decoration:underline;text-underline-offset:3px}
+
+#adminView .page-title{flex-wrap:wrap}
+.admin-tools,.person,.role-entry,.role-confirm,.role-buttons{display:flex;align-items:center;gap:10px}
+.admin-tools,.role-buttons{flex-wrap:wrap}
+#rolesToggle[aria-expanded=true]{background:var(--brown);color:white}
+#rolesPanel{margin-bottom:20px}
+#rolesPanel h2{font-size:1.4rem}
+.role-help,.role-state,#peopleInfo{font-size:.92rem;color:var(--sub)}
+.role-help{margin:10px 0 17px;max-width:75ch}
+.role-entry{align-items:flex-end;gap:12px}
+.role-entry>div{flex:1;min-width:0}
+.role-entry .primary,.role-buttons .primary{width:auto}
+.role-entry button,.person button,.role-buttons button{flex:none}
+.person{justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:14px 0}
+.person:last-child{padding-bottom:0}
+.person>div,.role-confirm>div{min-width:0;overflow-wrap:anywhere}
+.person strong,.person .role-state{display:block}
+.person .role-state{margin-top:3px}
+.person .pill{flex:none}
+#peopleInfo{margin-top:16px;overflow-wrap:anywhere}
+#peopleInfo.positive{color:var(--green);font-weight:600}
+#peopleList{margin-top:14px}
+.role-confirm{justify-content:space-between;margin-top:16px;gap:16px;align-items:center;flex-wrap:wrap}
+.role-confirm strong{display:block;font-size:1rem;color:var(--ink)}
+.role-confirm .role-buttons{flex:none}
+#roleMessage{overflow-wrap:anywhere}
+.handover{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.handover h3{font-size:1.06rem}
+.handover a{display:inline-flex;align-items:center;justify-content:center;font-weight:650}
+.handover .role-help{margin:6px 0 14px}
+#leaveAdmin{color:var(--red)}
+@media(max-width:625px){
+ #adminTitle{font-size:1.65rem}
+ .admin-tools{justify-content:space-between;width:100%}
+ .admin-tools button{flex:1;min-height:44px;padding:9px 12px}
+ .role-entry{flex-direction:column;align-items:stretch}
+ .person{gap:8px}
+ .person strong{font-size:.94rem}
+ .person .pill,.person button{padding:9px 10px;font-size:.87rem}
+ .role-buttons{width:100%;gap:8px}
+ .role-buttons button{flex:1;padding:9px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="defs">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20v-1.4c0-6 13-6 13 0V20M16 5a3.4 3.4 0 010 6.4M18 14.5q4 .8 4 5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 3h6M9 21h6M3 9v6m18-6v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.7 3H5a2 2 0 00-2 2.2 18 18 0 0015.8 15.9A2.1 2.1 0 0021 19v-2.8a2 2 0 00-1.5-2l-3-.8c-.7-.2-1.4.1-1.8.6l-1.3 1.5a14 14 0 01-5-5L10 9a2 2 0 00.6-1.9l-.9-2.7A2 2 0 007.7 3Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5 10-10" stroke-width="2.6"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s8-7.3 8-13a8 8 0 10-16 0c0 5.7 8 13 8 13Z"/><circle cx="12" cy="9" r="2.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5" stroke-width="2.1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12q2-2 4 0t0 4L8 19l-5 1zm10-10 4 4"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo" aria-label="Ti-răng Cafe & Brunch">
+      <svg viewBox="0 0 54 52" width="50" height="50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true">
+        <path d="M6 34C-5 6 32-10 46 14M47 35C44 45 32 51 22 49c-6-1-11-4-14-9"/>
+        <path d="M11 22c0 10 6 16 14 16s14-6 14-16zM39 24c13-6 11 9-2 8M9 38q16 6 33 0M26 18c-6-5 7-7 0-13M19 18c-4-4 3-5 1-9M32 18c-3-3 5-5 2-8"/>
+        <path d="M15 25q1 7 6 9"/>
+      </svg>
+      <span>TI-RĂNG<small>CAFE &amp; BRUNCH</small></span>
+    </div>
+    <nav aria-label="Chế độ">
+      <button id="customerTab" aria-current="page"><svg class="i"><use href="#i-cal"/></svg>Đặt bàn</button>
+      <button id="adminTab"><svg class="i"><use href="#i-grid"/></svg>Quản trị</button>
+    </nav>
+    <a class="hotline" href="tel:0866936820" aria-label="Gọi Ti-răng 086 693 6820"><svg class="i"><use href="#i-phone"/></svg><span>086 693 6820</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <div id="boot" class="alert" role="alert">Nếu trang không hiện khung giờ, hãy mở đường dẫn đặt bàn trong Safari hoặc Chrome. Trình xem trước tệp có thể chặn JavaScript.</div>
+  <div id="storageNote" class="note" hidden></div>
+  <section id="customerView" hidden>
+    <div class="page-title">
+      <h1 id="heading" tabindex="-1">Đặt bàn tại Ti-răng</h1>
+      <ol class="steps" aria-label="Các bước đặt bàn">
+        <li aria-current="step"><span>1</span>Chọn bàn</li>
+        <li><span>2</span>Thông tin</li>
+        <li><span>3</span>Hoàn tất</li>
+      </ol>
+    </div>
+    <div class="layout" id="layout">
+      <div id="selectStep">
+        <div class="panel schedule">
+          <div class="fields">
+            <div>
+              <label for="date">Ngày đến</label>
+              <div class="date-wrap control">
+                <svg class="i"><use href="#i-cal"/></svg>
+                <span id="dateLabel"></span>
+                <svg class="i drop"><use href="#i-down"/></svg>
+                <input type="date" id="date" required>
+              </div>
+            </div>
+            <div>
+              <label for="guests">Số khách</label>
+              <div class="control counter">
+                <button type="button" id="less" aria-label="Giảm số khách"><svg class="i"><use href="#i-minus"/></svg></button>
+                <div><input id="guests" type="number" inputmode="numeric" min="1" max="70" step="1" value="2" required><span>khách</span></div>
+                <button type="button" id="more" aria-label="Tăng số khách"><svg class="i"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="time-top">
+            <div class="field-label" id="timeLabel">Giờ đến</div>
+            <div id="periods" class="seg" role="group" aria-label="Chọn buổi">
+              <button data-period="0">Sáng</button><button data-period="1">Chiều</button><button data-period="2">Tối</button>
+            </div>
+          </div>
+          <div id="time" role="group" aria-labelledby="timeLabel"></div>
+          <div id="timeNote" hidden></div>
+        </div>
+        <section class="panel map" aria-labelledby="mapTitle" id="map">
+          <div class="map-head">
+            <h2 id="mapTitle">Sơ đồ bàn</h2>
+            <div class="selectwrap"><select id="areaPref" aria-label="Lọc theo khu vực"><option value="">Tất cả khu vực</option></select><svg class="i"><use href="#i-down"/></svg></div>
+          </div>
+          <div class="legend">
+            <span><i></i>Còn trống</span><span><i class="chosen"><svg class="i"><use href="#i-check"/></svg></i>Đang chọn</span>
+            <span><i class="busy"></i>Đã đặt</span><span><i class="small"></i>Thiếu chỗ</span>
+          </div>
+          <div id="mapInfo" aria-live="polite"></div>
+          <div id="mapAlert" class="alert" role="alert" hidden></div>
+          <button id="retry" class="light" hidden>Tải lại sơ đồ</button>
+          <div id="floorPlan"></div>
+          <div class="sr" id="selectedInfo" role="status"></div>
+        </section>
+      </div>
+      <form id="detailStep" class="panel" hidden novalidate>
+        <div class="map-head"><h2>Thông tin liên hệ</h2><button type="button" class="textbtn" id="back"><svg class="i"><use href="#i-edit"/></svg>Đổi bàn</button></div>
+        <div class="mobile-summary" id="mobileSummary"></div>
+        <div class="fields contact">
+          <div><label for="name">Họ và tên <b>*</b></label><input type="text" id="name" autocomplete="name" placeholder="Tên của bạn" maxlength="90" required></div>
+          <div><label for="phone">Số điện thoại <b>*</b></label><input id="phone" type="tel" autocomplete="tel" placeholder="Số điện thoại liên hệ" maxlength="28" required></div>
+          <div><label for="social">Bạn biết Ti-răng qua đâu? <b>*</b></label><input id="social" placeholder="Bạn bè, Facebook, Instagram…" maxlength="100" required></div>
+          <div><label for="member">Đăng ký thẻ tích điểm?</label><div class="selectwrap"><select id="member"><option>Để sau đi</option><option>Có</option></select><svg class="i"><use href="#i-down"/></svg></div></div>
+        </div>
+        <label for="note">Ghi chú cho quán</label>
+        <textarea id="note" rows="3" placeholder="Ví dụ, cần thêm ghế cho bé…" maxlength="600"></textarea>
+        <p class="policy">Ti-răng giữ bàn trong <strong>15 phút</strong> kể từ giờ hẹn. Sau thời gian này, quán có thể hủy chỗ.</p>
+        <label class="agree" for="agree"><input id="agree" type="checkbox" required><span>Tôi đồng ý với quy định giữ bàn của Ti-răng. <b>*</b></span></label>
+        <div id="formAlert" class="alert" role="alert" hidden></div>
+        <button class="primary" id="send" type="submit">Gửi yêu cầu đặt bàn</button>
+      </form>
+      <aside id="ticket">
+        <div class="panel slip">
+          <svg class="art" aria-hidden="true" viewBox="0 0 364 157" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#684a37" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+   <g id="win">
+     <path d="M0 0h46v64H0z" fill="#c99461"/><path d="M4 4h38v56H4z" fill="#ffe1a8"/>
+     <path d="M5 5h36v41H5z" fill="#a2a98a"/>
+     <path d="M7 43V7h32M8 39l20-27m6 3-18 25" stroke="#ddd5af" stroke-width="2"/>
+     <path d="M4 20h38M23 4v42M4 46h38M1 49h44"/>
+     <path d="M5 52h36v7H5z" fill="#d5a572"/>
+     <path d="M13 6v9m18-9v9m-21 0q3-8 6 0zm18 0q3-8 6 0z" fill="#f9e8c4"/>
+   </g>
+   <g id="pot">
+     <path d="M0 0q-14-21-10-30 11 4 11 28-3-32 5-36 5 15-4 39 6-27 16-26Q17-15 4-2 13-14 22-12L5 2Q-10 3-20-16-8-12 0 0Z" fill="#87956e"/>
+     <path d="M-10-1h21L8 13H-7z" fill="#c17b50"/><path d="M-11 1h23V-2h-23z" fill="#da9c6d"/>
+   </g>
+   <g id="branch">
+    <path d="M0 0q15-29 8-54M6-20l17-16M8-29q-4-12-18-23M7-21l-23-10M5-14l18-5"/>
+    <path d="M9-43Q2-52 9-64q6 10 0 21Zm7 11q-3-14 11-15-1 11-11 15Zm-21-13q-15 1-15-14 11 0 15 14ZM6-26Q-7-28-9-39q11-1 15 13Zm9 8q5-10 17-7-4 10-17 7Zm-25-11q-11 3-16-8 13-1 16 8Z" fill="#99a277"/>
+   </g>
+   <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#b59164" stroke-width=".75"/></pattern>
+ </defs>
+ <path fill="#fbf1de" stroke="none" d="M0 0h364v157H0z"/>
+ <circle cx="259" cy="61" r="40" fill="#efd09c" stroke="none"/>
+ <g stroke="#b69d79" stroke-width=".9">
+   <path d="M5 42h59M18 38h11q3-7 11-5c3-13 22-11 25 1q11-1 14 6h11M272 32h46m-35-4h16q7-10 15-4 6-19 23-6 8-1 11 10h13M297 41h22"/>
+   <path d="M5 123V72h13v-8h16v62m-6-67h51v67M13 90h20M9 94h16M42 66h13v14H42zM61 66h11v14H61zM278 117V57h49v68m-40-49V61h9v15zm16 0V61h10v15zM326 70h33v52m-25-15V78h8v29m5 0V78h7v29"/>
+ </g>
+ <path d="M13 135h337M51 139h270M80 144h51m11 0h14m26 0h60m6 0h28m-132 5h52" stroke="#ab845d"/>
+ <path d="M75 134V29h209v105" fill="#efd3a2"/>
+ <path d="M74 31h210v7H74z" fill="url(#shade)"/>
+ <path d="M70 23h219v7H70zM78 17h203v6H78z" fill="#daa46f"/><path d="M75 26h209M83 20h190"/>
+ <path d="M86 39h186v24H86z" fill="#794934"/>
+ <path d="M89 42h180v17H89z" stroke="#e4bc86" stroke-width=".8"/>
+ <text x="179" y="55.5" fill="#fff1d0" text-anchor="middle" font-size="14.5" letter-spacing="2" stroke="none" font-family="Georgia,serif" font-weight="bold">TI-RĂNG</text>
+ <path d="M99 50h27m108 0h26" stroke="#e4bc86"/>
+ <path d="M79 73h202v12H79z" fill="url(#shade)"/>
+ <use href="#win" transform="translate(91 75) scale(1.16 .91)"/>
+ <use href="#win" transform="translate(214 75) scale(1.16 .91)"/>
+ <path d="M153 75h53v58h-53z" fill="#91613c"/>
+ <path d="M157 79h20v50h-20zm25 0h20v50h-20z" fill="#f7d092"/>
+ <path d="M159 82h16v34h-16zm25 0h16v34h-16z" fill="#82917a"/>
+ <path d="M157 98h20m5 0h20m-43 22h16m9 0h16M143 133h73v3h-73z" fill="#e3bf8a"/>
+ <path d="M85 63h189l11 13H74z" fill="#fcf0cf"/>
+ <path d="M85 63h13l-9 13H74Zm27 0h13l-5 13h-16zm27 0h13l-2 13h-15zm27 0h13v13h-15zm27 0h13l3 13h-15zm27 0h13l6 13h-15zm27 0h13l10 13h-15z" fill="#50684c"/>
+ <path d="M74 76h211v3q-7.5 10-15 0-7.5 10-15 0-8 10-16 0-7.5 10-15 0-7.5 10-15 0-7.5 10-15 0-7.5 10-15 0-7.5 10-15 0-7 10-14 0-7.5 10-15 0-7.5 10-15 0-8 10-16 0-7.5 10-15 0-7.5 10-15 0Z" fill="#ffefca"/>
+ <path d="M74 76v3q7.5 10 15 0v-3zm30 0v3q8 10 16 0v-3zm31 0v3q7.5 10 15 0v-3zm29 0v3q7.5 10 15 0v-3zm30 0v3q7.5 10 15 0v-3zm30 0v3q7.5 10 15 0v-3zm31 0v3q7.5 10 15 0v-3z" fill="#40593f"/>
+ <path d="M55 134V89m-4 45V91M311 134V82m-4 52V81" stroke-width="2"/>
+ <path d="M12 103Q1 90 20 80q-4-16 15-17-2-13 15-12 9-18 25-5 12 11 0 20 18 12 1 25 1 16-15 13-9 14-23 2-14 8-26-3Z" fill="#b3bc8b"/>
+ <path d="M279 87q-12-11 1-21-6-16 11-17 13-15 25 0 22-4 21 17 19 3 11 20 15 11 1 23-12 11-26 2-16 11-26-5-23 2-18-19Z" fill="#92a276"/>
+ <path d="M53 119V73m0 28L35 87m18 3 17-23M309 111V73m0 30 22-17m-22 6-11-18M21 92q4-11 10-10m3-5q4-10 11-8m14-8 7-8M293 65q3-6 8-6m13 10q5-8 11-6m7 36q6-2 7-7"/>
+ <use href="#branch" transform="translate(36 130) scale(.69)"/>
+ <use href="#branch" transform="translate(326 134) scale(-.67 .67)"/>
+ <use href="#pot" transform="translate(79 123) scale(.94)"/>
+ <use href="#pot" transform="translate(279 122) scale(1.03)"/>
+ <path d="M111 136l6-30h19l5 30m-27-4h17l5-26" fill="#b77b50"/><path d="m119 110-4 18h14l4-18z" fill="#455942"/>
+ <path d="M120 116h8m-9 4h7" stroke="#f3ddb0"/>
+ <path d="M217 116h38m-21 0v17m-5 0h12m-25-16 2 16m-7-14 2 14m-3-11h13m24 0h14m-12 0v11m10-17-2 17" stroke-width="2"/>
+ <path d="M229 109h8q0 6-4 6t-4-6" fill="#fff5d6"/>
+</svg>
+
+          <div class="ticket-body">
+            <h2>Phiếu đặt bàn</h2>
+            <dl>
+              <div><dt><svg class="i"><use href="#i-cal"/></svg>Ngày đến</dt><dd id="sDate"></dd></div>
+              <div><dt><svg class="i"><use href="#i-clock"/></svg>Thời gian</dt><dd id="sTime"></dd></div>
+              <div><dt><svg class="i"><use href="#i-users"/></svg>Số khách</dt><dd id="sGuests"></dd></div>
+              <div><dt><svg class="i"><use href="#i-table"/></svg>Bàn</dt><dd id="sTable"></dd></div>
+              <div><dt><svg class="i"><use href="#i-pin"/></svg>Khu vực</dt><dd id="sArea"></dd></div>
+            </dl>
+            <div class="perforation"></div>
+            <div id="ticketAction">
+              <button class="primary" id="next" disabled>Tiếp tục</button>
+              <p id="nextHint">Chọn một bàn trống trên sơ đồ.</p>
+            </div>
+            <p id="ticketHint" hidden>Kiểm tra lại bàn và thời gian trước khi gửi yêu cầu.</p>
+          </div>
+        </div>
+        <div class="aside-note"><svg class="i"><use href="#i-info"/></svg><span>Mỗi lượt đặt bàn kéo dài <strong>2 giờ</strong>. Quán giữ chỗ tối đa <strong>15 phút</strong> sau giờ hẹn.</span></div>
+      </aside>
+    </div>
+    <div id="mobileBar" hidden>
+      <div><strong id="mobTable"></strong><span id="mobWhen"></span></div>
+      <button class="primary" id="mobNext" disabled>Tiếp tục</button>
+    </div>
+    <section id="result" aria-live="polite" hidden class="panel receipt" tabindex="-1">
+      <span class="seal"><svg class="i"><use href="#i-check"/></svg></span>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMsg"></p>
+      <div class="code"><span>Mã yêu cầu</span><strong id="receiptId"></strong><span class="pill" id="receiptStatus"></span></div>
+      <dl id="receiptBody"></dl>
+      <div class="perforation"></div>
+      <button class="primary" id="again">Xem lại sơ đồ bàn</button>
+      <a class="textbtn" href="tel:0866936820"><svg class="i"><use href="#i-phone"/></svg>Gọi Ti-răng · 086 693 6820</a>
+    </section>
+  </section>
+  <section id="adminView" hidden>
+    <div class="page-title">
+      <h1 tabindex="-1" id="adminTitle">Quản trị đặt bàn</h1>
+      <div class="admin-tools">
+        <button class="light" id="rolesToggle" aria-expanded="false" aria-controls="rolesPanel" hidden><svg class="i"><use href="#i-users"/></svg>Phân quyền</button>
+        <button class="light" id="leaveAdmin" hidden>Rời quản trị</button>
+        <button class="light" id="refresh">Làm mới</button>
+      </div>
+    </div>
+    <section class="panel" id="rolesPanel" aria-labelledby="rolesTitle" hidden>
+      <h2 id="rolesTitle">Quản trị viên đặt bàn</h2>
+      <p class="role-help">Quản trị viên có thể xem thông tin khách, xác nhận và hủy bàn. Chỉ chủ quán được cấp hoặc thu hồi quyền. Hãy dùng email ChatGPT đã được chia sẻ trang web. Thao tác này không gửi lời mời truy cập.</p>
+      <form id="roleForm" class="role-entry">
+        <div><label for="roleEmail">Email đăng nhập ChatGPT</label>
+          <input id="roleEmail" type="email" inputmode="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="ten@example.com">
+        </div>
+        <button id="roleAdd" class="primary" type="submit">Thêm quản trị viên</button>
+      </form>
+      <div id="roleConfirm" class="role-confirm note" hidden>
+        <div><strong id="roleTarget"></strong><span id="roleDetails"></span></div>
+        <div class="role-buttons"><button class="light" id="roleCancel">Quay lại</button><button id="roleCommit" class="primary">Cấp quyền</button></div>
+      </div>
+      <p id="peopleInfo" role="status"></p>
+      <div id="roleMessage" role="alert" class="alert" hidden></div>
+      <div id="peopleList"></div>
+      <div class="handover">
+        <h3>Bản sao của chủ quán</h3>
+        <p class="role-help">Tệp HTML dùng để thử trên máy. Gói mã nguồn có cả phần máy chủ và hướng dẫn triển khai. Cả hai đều không chứa dữ liệu khách hàng.</p>
+        <div class="role-buttons">
+          <a class="light" href="/api/html" download="ti-rang-booking-v2.html">Tải HTML</a>
+          <a class="light" href="/api/source" download="ti-rang-ma-nguon.zip">Tải mã nguồn (.zip)</a>
+        </div>
+      </div>
+    </section>
+    <div class="panel">
+      <div class="filters">
+        <div><label for="adminDate">Lọc theo ngày</label><input type="date" id="adminDate"></div>
+        <div><label for="adminStatus">Trạng thái</label><div class="selectwrap"><select id="adminStatus"><option value="">Tất cả trạng thái</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đã hủy</option></select><svg class="i"><use href="#i-down"/></svg></div></div>
+        <button class="light" id="export">Xuất CSV</button><button class="danger" id="clearDemo">Xóa dữ liệu demo</button>
+      </div>
+      <p id="adminInfo" role="status"></p>
+      <div id="adminAlert" role="alert" class="alert" hidden></div>
+      <div id="adminBookings"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">TI-RĂNG CAFE &amp; BRUNCH <span>·</span> PHỐ CỔ HÀ NỘI</footer>
+
+<script type="application/json" id="cafe">
+{
+  "minutes":120,
+  "areas":[
+    {"name":"Tầng 1","tables":[["T01",2],["T02",2],["T03",2]]},
+    {"name":"Tầng 2","tables":[["T04",4],["T05",4],["T06",4],["T07",4],["T08",4],["T09",4]]},
+    {"name":"Lửng 2","tables":[["T10",4],["T11",2],["T12",2]]},
+    {"name":"Ban công 2","tables":[["T13",2],["T14",2]]},
+    {"name":"Tầng 3","tables":[["T15",4],["T16",4],["T17",6]]},
+    {"name":"Ban công 3","tables":[["T18",2],["T19",2],["T20",2],["T21",2],["T22",2],["T23",2],["T24",2]]}
+  ]
+}
+</script>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const show = (id, value) => { $(id).hidden = !value; };
+const txt = (id, value) => { $(id).textContent = value; };
+const on = (id, event, fn) => $(id).addEventListener(event,fn);
+const node = (tag, content, cls) => {
+  const el=document.createElement(tag);
+  if (content!=null) el.textContent=content;
+  if (cls) el.className=cls;
+  return el;
+};
+const server = document.documentElement.dataset.service === 'server';
+const adminAllowed = !server || document.documentElement.dataset.admin === 'yes';
+const isOwner = server && document.documentElement.dataset.role === 'owner';
+const cafe = JSON.parse($('cafe').textContent);
+const tables = [];
+const rowByTable = new Map();
+const pending='Chờ xác nhận', confirmed='Đã xác nhận', cancelled='Đã hủy';
+const key='tirang_bookings';
+let inMemory=false, memory=[], rows=[], loadedDay='', syncId=0;
+let step=1, time='', period=0, selected='', saving=false, adminOpen=false;
+let adminData=[], adminLoad=0, offset=0, attempt=null, loadError='', notice='', timeoutId;
+const pad = n => String(n).padStart(2,'0');
+const now = () => Date.now()+offset;
+const today = (plus=0) => new Date(now()+7*3600000+plus*86400000).toISOString().slice(0,10);
+const day = () => $('date').value;
+const qty = () => Number($('guests').value);
+const validQty = () => Number.isInteger(qty()) && qty()>=1 && qty()<=70;
+const formatDay = d => d ? d.split('-').reverse().join('/') : 'Chưa chọn';
+const mins = s => Number(s.slice(0,2))*60+Number(s.slice(-2));
+const clock = m => pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const range = t => t ? t+' – '+clock(mins(t)+cafe.minutes) : 'Chưa chọn';
+const periods = [[],[],[]];
+for (let m=480;m<=1320;m+=30) periods[m<720?0:m<1020?1:2].push(clock(m));
+const future = (t,d=day()) => !!d && !!t && Date.parse(d+'T'+t+':00+07:00')>now();
+const occupied = (records,id,t) => records.some(r => r.table===id && r.status!==cancelled &&
+  Math.abs(mins(r.time)-mins(t))<cafe.minutes);
+const usable = () => !loadError && loadedDay===day() && future(time) && validQty();
+const tableOf = id => tables.find(t=>t.id===id);
+const selectedTable = () => tableOf(selected);
+const matches = t => !$('areaPref').value || t.area===$('areaPref').value;
+const available = t => !!t && usable() && matches(t) && qty()<=t.capacity && !occupied(rows,t.id,time);
+const msg = (id, value) => { txt(id,value || ''); show(id,!!value); };
+const press = (el, value) => el.setAttribute('aria-pressed',String(value));
+const err = (message, code=0) => Object.assign(new Error(message),{code,display:true});
+function say(error) {
+  return error && error.display ? error.message : 'Chưa thể hoàn tất thao tác. Vui lòng thử lại.';
+}
+
+// Keep the original local data format. Restricted previews can still try a temporary booking.
+function setupLocal() {
+  if (server) return;
+  try {
+    const probe=key+'_test_'+Date.now();
+    localStorage.setItem(probe,'1');
+    localStorage.removeItem(probe);
+  } catch (_) { inMemory=true; }
+  msg('storageNote', inMemory ?
+    'Bản thử tạm thời. Trình duyệt chặn lưu dữ liệu, nên phiếu chỉ còn đến khi tải lại trang. Quán chưa nhận được yêu cầu.' :
+    'Bản HTML chỉ lưu phiếu thử trên trình duyệt này.');
+}
+function localList() {
+  if (inMemory) return memory.slice();
+  try {
+    const data=JSON.parse(localStorage.getItem(key)||'[]');
+    if (!Array.isArray(data) || !data.every(r=>r && typeof r.time==='string' && typeof r.date==='string' && typeof r.table==='string')) throw Error();
+    return data;
+  } catch (_) { throw err('Không đọc được dữ liệu đặt bàn trên máy. Dữ liệu cũ vẫn được giữ nguyên. Hãy kiểm tra bộ nhớ trình duyệt.'); }
+}
+async function writeLocal(change) {
+  const run=()=>{
+    const list=localList();
+    const result=change(list);
+    try {
+      if (inMemory) memory=list;
+      else localStorage.setItem(key,JSON.stringify(list));
+    } catch (_) { throw err('Chưa lưu được yêu cầu. Hãy kiểm tra bộ nhớ trình duyệt và thử lại.'); }
+    return result;
+  };
+  if (!inMemory && navigator.locks && location.protocol!=='file:') return navigator.locks.request(key,run);
+  return run();
+}
+async function api(path, data) {
+  const options={method:data?'POST':'GET',cache:'no-store',headers:{'X-Ti-Rang':'1'}};
+  const ctrl = new AbortController();
+  options.signal=ctrl.signal;
+  const timer=setTimeout(()=>ctrl.abort(),12000);
+  if (data) { options.headers['Content-Type']='application/json'; options.body=JSON.stringify(data); }
+  try {
+    const res=await fetch('/api/'+path,options);
+    const body=await res.json();
+    if (!res.ok) throw err(body.error||'Chưa thể thực hiện yêu cầu.',res.status);
+    return body;
+  } catch (e) {
+    if (e.display) throw e;
+    throw err(data ? 'Chưa nhận được phản hồi. Kiểm tra kết nối rồi bấm gửi lại để kiểm tra yêu cầu.' :
+      'Chưa tải được lịch đặt bàn. Kiểm tra kết nối và thử lại.');
+  } finally { clearTimeout(timer); }
+}
+function makeId() {
+  const bytes=new Uint8Array(10);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for(let i=0;i<bytes.length;i++) bytes[i]=Math.floor(Math.random()*256);
+  return 'TR-'+Array.from(bytes,b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+}
+function firstAvailableTime(prefer) {
+  const values=periods.flat();
+  time=future(prefer)?prefer:values.find(t=>future(t))||'';
+  period=Math.max(0,periods.findIndex(list=>list.includes(time)));
+}
+function initialDay() {
+  $('date').min=today();
+  $('date').value=future('22:00',today())?today():today(1);
+  firstAvailableTime('');
+}
+function renderTimes() {
+  const active=document.activeElement && document.activeElement.dataset.time;
+  const values=periods[period];
+  const dateText=day()===today()?'Hôm nay, ':day()===today(1)?'Ngày mai, ':'';
+  txt('dateLabel',(window.innerWidth>570 ? dateText : '')+formatDay(day()));
+  $('less').disabled=qty()<=1;
+  $('more').disabled=qty()>=70;
+  for(const b of $('periods').children) {
+    const num=Number(b.dataset.period);
+    press(b,num===period);
+    b.disabled=!periods[num].some(t=>future(t));
+  }
+  const grid=$('time');
+  grid.style.setProperty('--slots',values.length);
+  grid.style.setProperty('--compact',values.length===8?4:Math.ceil(values.length/2));
+  grid.replaceChildren();
+  for(const value of values) {
+    const b=node('button',value);
+    b.type='button'; b.dataset.time=value;
+    b.disabled=!future(value);
+    press(b,value===time);
+    if (b.disabled) b.setAttribute('aria-label',value+' đã qua');
+    grid.append(b);
+    if (active===value) b.focus({preventScroll:true});
+  }
+  let hint='';
+  if (!day() || day()<today()) hint='Vui lòng chọn ngày từ hôm nay trở đi.';
+  else if (!future('22:00')) hint='Hôm nay đã hết giờ nhận bàn. Hãy chọn ngày khác.';
+  else if (!time) hint='Hãy chọn giờ đến để xem bàn trống.';
+  else if (!validQty()) hint='Vui lòng nhập số khách từ 1 đến 70.';
+  else if (qty()>6) hint='Mỗi bàn có tối đa 6 chỗ. Với nhóm đông hơn, vui lòng gọi quán để ghép bàn.';
+  msg('timeNote',hint);
+  if (day()===today() && !future('22:00') && validQty() && qty()<=6) {
+    const tomorrow=node('button','Xem ngày mai');
+    tomorrow.id='nextDay';
+    tomorrow.onclick=()=>{ $('date').value=today(1); changeDay(); };
+    $('timeNote').append(tomorrow);
+  }
+  if (qty()>6 && validQty()) {
+    const call=node('a',' 086 693 6820');
+    call.href='tel:0866936820'; $('timeNote').append(call);
+  }
+}
+function initMap() {
+  cafe.areas.forEach((area,index)=>{
+    $('areaPref').add(new Option(area.name,area.name));
+    const box=node('section',null,'area');
+    box.dataset.zone=index;
+    box.append(node('h3',area.name));
+    const group=node('div',null,'tables');
+    group.style.setProperty('--seat-width',(100/area.tables.length)+'%');
+    for (const [id,capacity] of area.tables) {
+      const item={id,area:area.name,capacity};
+      tables.push(item);
+      const b=node('button'); b.dataset.id=id; b.dataset.cap=capacity; b.type='button';
+      const top=node('span',null,'top');
+      top.append(node('strong',id),node('small',capacity+' chỗ'),node('span',null,'chairs'));
+      if (capacity>2) top.append(node('span',null,'sides'));
+      const mark=node('span',null,'mark');
+      mark.innerHTML='<svg class="i"><use href="#i-check"/></svg>';
+      top.append(mark); b.append(top); group.append(b); rowByTable.set(id,{b,box,mark});
+    }
+    box.append(group); $('floorPlan').append(box);
+  });
+}
+function updateTicket() {
+  const item=selectedTable();
+  txt('sDate',formatDay(day())); txt('sTime',range(time));
+  txt('sGuests',validQty()?qty()+' khách':'Chưa chọn');
+  txt('sTable',item?item.id+' · '+item.capacity+' chỗ':'Chưa chọn');
+  $('sTable').classList.toggle('unset',!item);
+  txt('sArea',item?item.area:$('areaPref').value || '—');
+  const allowed=available(item);
+  $('next').disabled=$('mobNext').disabled=!allowed;
+  txt('nextHint',allowed?'Bạn có thể đổi bàn trước khi gửi.':'Chọn một bàn trống trên sơ đồ.');
+  txt('selectedInfo',item ? 'Đã chọn bàn '+item.id+' · '+item.area+' · '+range(time) : 'Chưa chọn bàn.');
+  txt('mobTable',item?'Bàn '+item.id+' · '+item.area:'Chưa chọn bàn');
+  txt('mobWhen',range(time)+(validQty()?' · '+qty()+' khách':''));
+  txt('mobileSummary',item?'Bàn '+item.id+' · '+item.area+' · '+qty()+' khách\n'+formatDay(day())+' · '+range(time):'');
+}
+function renderMap() {
+  const loaded=loadedDay===day() && !!day() && !loadError;
+  const ready=loaded && future(time) && validQty();
+  let free=0, booked=0, total=0;
+  $('floorPlan').classList.toggle('filtered',!!$('areaPref').value);
+  for (const item of tables) {
+    const {b,box,mark}=rowByTable.get(item.id);
+    box.hidden=!matches(item);
+    if (box.hidden) continue;
+    total++;
+    const busy=loaded && !!time && occupied(rows,item.id,time);
+    const small=validQty() && item.capacity<qty();
+    const chosen=selected===item.id;
+    if (busy) booked++;
+    if (ready && !small && !busy) free++;
+    const label=!loaded ? 'Chưa có dữ liệu' : busy?'Đã đặt':small?'Thiếu chỗ':!ready?'Chưa chọn giờ hoặc số khách':chosen?'Đang chọn':'Còn trống';
+    b.className='table '+(!loaded?'insufficient muted':busy?'unavailable':small?'insufficient':!ready?'insufficient muted':chosen?'selected':'available');
+    b.disabled=!ready || busy || small;
+    press(b,chosen);
+    b.title=item.id+' · '+item.area+' · '+item.capacity+' chỗ · '+label;
+    b.setAttribute('aria-label','Bàn '+b.title);
+    mark.firstElementChild.firstElementChild.setAttribute('href',busy?'#i-cross':'#i-check');
+  }
+  let info='';
+  if (ready) {
+    info=free+' bàn phù hợp · '+booked+' đã đặt'+(total-free-booked>0?' · '+(total-free-booked)+' thiếu chỗ':'');
+    if (!free && qty()<=6) info='Hết bàn phù hợp lúc '+time+'. Hãy đổi giờ'+($('areaPref').value?' hoặc khu vực':'')+'.';
+  } else if (!loadError && day() && !loaded) info='Đang tải sơ đồ bàn…';
+  else if (!loadError) info='Chọn ngày, giờ và số khách để xem bàn trống.';
+  msg('mapInfo',info);
+  msg('mapAlert',loadError||notice);
+  show('retry',!!loadError);
+  updateTicket();
+}
+function setStep(value,move=true) {
+  step=value;
+  show('layout',step!==3); show('selectStep',step===1); show('detailStep',step===2);
+  show('ticketAction',step===1); show('ticketHint',step===2); show('result',step===3);
+  show('mobileBar',step===1);
+  document.body.classList.toggle('choosing',step===1 && !adminOpen);
+  txt('heading',['Đặt bàn tại Ti-răng','Thông tin đặt bàn','Phiếu hẹn tại Ti-răng'][step-1]);
+  document.querySelectorAll('.steps li').forEach((li,i)=>{
+    li.classList.toggle('done',i<step-1);
+    if (i===step-1) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current');
+    li.firstElementChild.textContent=i<step-1?'✓':String(i+1);
+  });
+  if (move) {
+    window.scrollTo(0,0);
+    $(step===3?'result':'heading').focus({preventScroll:true});
+  }
+}
+function releaseSelection(reason) {
+  selected=''; notice=reason;
+  if (step===2) setStep(1);
+  renderMap();
+  if (reason && !adminOpen) $('mapAlert').scrollIntoView({block:'center'});
+}
+async function refresh(background=false) {
+  if (saving || adminOpen || step===3) return;
+  const token=++syncId, d=day();
+  if (loadedDay!==d || !background) {
+    rows=[]; loadedDay=''; loadError=''; renderMap();
+  }
+  if (!d || d<today()) {
+    loadedDay=d;
+    if (selected) return releaseSelection('Ngày đến đã qua. Vui lòng chọn lại ngày.');
+    renderMap(); return;
+  }
+  try {
+    const response=server?await api('availability?date='+encodeURIComponent(d)):{rows:localList().filter(r=>r.date===d)};
+    if (token!==syncId || d!==day() || saving) return;
+    if (response.now) offset=response.now-Date.now();
+    if (loadError && $('formAlert').textContent===loadError) msg('formAlert','');
+    rows=response.rows; loadedDay=d; loadError='';
+    if (time && !future(time)) {
+      if (!selected) {
+        firstAvailableTime('');
+        renderTimes();
+      } else {
+        time=''; renderTimes();
+        return releaseSelection('Giờ vừa chọn đã qua. Vui lòng chọn lại giờ đến.');
+      }
+    }
+    if (selected && !available(selectedTable())) return releaseSelection('Bàn '+selected+' vừa được đặt. Vui lòng chọn bàn khác.');
+    renderMap();
+  } catch(e) {
+    if (token!==syncId || d!==day() || saving) return;
+    loadError=say(e);
+    if (step===2) msg('formAlert',loadError);
+    renderMap();
+  }
+}
+function chooseTable(id) {
+  const t=tableOf(id);
+  if (!available(t)) { renderMap(); return; }
+  selected=selected===id?'':id;
+  notice='';
+  renderMap();
+}
+function proceed() {
+  if (!available(selectedTable())) return releaseSelection('Vui lòng chọn một bàn trống phù hợp.');
+  msg('formAlert','');
+  setStep(2);
+}
+function formData() {
+  const value=id=>$(id).value.trim();
+  const item=selectedTable();
+  return {date:day(),time,table:selected,area:item.area,capacity:item.capacity,guests:qty(),
+    name:value('name'),phone:value('phone'),social:value('social'),member:value('member'),
+    note:value('note'),agree:$('agree').checked};
+}
+function validate(x) {
+  const checks=[
+    ['name',!!x.name,'Vui lòng nhập họ và tên.'],
+    ['phone',/^\+?\d{8,15}$/.test(x.phone.replace(/[ .()\-]/g,'')),'Vui lòng nhập số điện thoại hợp lệ từ 8 đến 15 chữ số.'],
+    ['social',!!x.social,'Hãy cho quán biết bạn biết Ti-răng qua đâu.'],
+    ['agree',x.agree,'Vui lòng xác nhận quy định giữ bàn 15 phút.']
+  ];
+  for (const [id,ok,message] of checks) {
+    $(id).removeAttribute('aria-invalid');
+    if (!ok) {
+      $(id).setAttribute('aria-invalid','true');
+      $(id).setAttribute('aria-describedby','formAlert');
+      msg('formAlert',message); $(id).focus();
+      return false;
+    }
+  }
+  return true;
+}
+function localBook(x) {
+  return writeLocal(list=>{
+    const replay=list.find(r=>r.id===x.id);
+    if (replay && replay.status!==cancelled) return replay;
+    if (!future(x.time,x.date)) throw err('Giờ đặt đã qua. Vui lòng chọn giờ mới.',409);
+    if (occupied(list.filter(r=>r.date===x.date),x.table,x.time)) throw err('Bàn vừa được đặt. Vui lòng chọn bàn khác hoặc đổi giờ.',409);
+    const record={...x,status:pending,created:new Date().toISOString()};
+    list.push(record); return record;
+  });
+}
+function receipt(x) {
+  txt('resultTitle',server?'Đã nhận yêu cầu đặt bàn!':inMemory?'Đã tạo phiếu tạm thời':'Đã lưu phiếu đặt thử');
+  txt('resultMsg',server ?
+    (x.status===confirmed?'Quán đã xác nhận bàn của bạn.':'Vui lòng lưu mã bên dưới. Yêu cầu đang chờ quán xác nhận.') :
+    (inMemory?'Phiếu sẽ mất khi tải lại trang. ':'Phiếu chỉ lưu trong trình duyệt này. ')+'Yêu cầu chưa được gửi đến quán.');
+  txt('receiptId',x.id); txt('receiptStatus',x.status);
+  $('receiptStatus').className='pill'+(x.status===confirmed?' confirmed':'');
+  $('receiptBody').replaceChildren();
+  for(const [label,v] of [['Khách đặt',x.name],['Ngày đến',formatDay(x.date)],['Thời gian',range(x.time)],['Bàn',x.table+' · '+x.area],['Số khách',x.guests+' khách']]) {
+    const row=node('div'); row.append(node('dt',label),node('dd',v)); $('receiptBody').append(row);
+  }
+  setStep(3);
+}
+async function submitBooking(event) {
+  event.preventDefault();
+  if (saving || step!==2 || !selected) return;
+  if (!future(time)) {
+    time=''; renderTimes(); releaseSelection('Giờ đến vừa qua. Hãy chọn lại thời gian.'); return;
+  }
+  const x=formData();
+  if (!validate(x)) return;
+  if (!loadError && !available(selectedTable())) return releaseSelection('Bàn không còn phù hợp. Vui lòng chọn lại.');
+  const snapshot=JSON.stringify(x);
+  if (!attempt || attempt.snapshot!==snapshot) attempt={id:makeId(),snapshot};
+  x.id=attempt.id;
+  saving=true; ++syncId;
+  msg('formAlert','');
+  $('send').disabled=$('back').disabled=$('adminTab').disabled=true;
+  txt('send',server?'Đang gửi yêu cầu…':'Đang lưu…');
+  try {
+    const result=server?await api('book',x):await localBook(x);
+    if (!result.id || result.id!==x.id) throw err('Chưa nhận được mã yêu cầu. Vui lòng thử gửi lại.');
+    rows.push({table:x.table,time:x.time});
+    selected=''; notice=''; attempt=null;
+    $('detailStep').reset();
+    receipt({...x,status:result.status});
+    renderMap();
+  } catch(e) {
+    if (e.code===409) {
+      attempt=null; releaseSelection(say(e)); loadedDay='';
+    } else {
+      msg('formAlert',say(e)); $('formAlert').scrollIntoView({block:'center'});
+    }
+  } finally {
+    saving=false;
+    $('send').disabled=$('back').disabled=$('adminTab').disabled=false;
+    txt('send',server?'Gửi yêu cầu đặt bàn':'Lưu phiếu đặt thử');
+    if (step===1) refresh();
+  }
+}
+let permissionEdit=null, roleRequest=0, roleSaving=false, accountOwner='';
+function resetRoleEdit() {
+  permissionEdit=null;
+  show('roleConfirm',false);
+  $('roleEmail').disabled=false;
+  $('roleAdd').disabled=false;
+  $('roleCancel').disabled=$('roleCommit').disabled=false;
+  for(const b of $('peopleList').querySelectorAll('button')) b.disabled=false;
+}
+function closeRoles() {
+  ++roleRequest;
+  $('rolesToggle').setAttribute('aria-expanded','false');
+  show('rolesPanel',false);
+  resetRoleEdit();
+  $('roleForm').reset();
+  $('peopleList').replaceChildren();
+  msg('roleMessage',''); txt('peopleInfo','');
+}
+function askRoleChange(action,email) {
+  if (!isOwner || roleSaving || permissionEdit || !email) return;
+  msg('roleMessage','');
+  if (email===accountOwner) return msg('roleMessage','Chủ quán luôn có quyền quản trị.');
+  const add=action==='grant';
+  permissionEdit={action,email};
+  $('roleEmail').disabled=$('roleAdd').disabled=true;
+  for(const b of $('peopleList').querySelectorAll('button')) b.disabled=true;
+  txt('roleTarget',email);
+  txt('roleDetails',add?'Cho phép tài khoản này xem thông tin khách, xác nhận và hủy bàn?':
+    'Thu hồi quyền quản trị đặt bàn? Tài khoản vẫn có thể xem trang đặt bàn nếu được chia sẻ.');
+  txt('roleCommit',add?'Cấp quyền':'Thu hồi');
+  $('roleCommit').className=add?'primary':'danger';
+  show('roleConfirm',true);
+  $('roleConfirm').scrollIntoView({block:'nearest'});
+  $('roleCancel').focus({preventScroll:true});
+}
+function person(email,subtitle,owner=false) {
+  const item=node('div',null,'person');
+  const who=node('div');
+  who.append(node('strong',email),node('span',subtitle,'role-state'));
+  item.append(who);
+  if (owner) item.append(node('span','Chủ quán','pill confirmed'));
+  else {
+    const remove=node('button','Thu hồi','danger');
+    remove.setAttribute('aria-label','Thu hồi quyền của '+email);
+    remove.onclick=()=>askRoleChange('revoke',email);
+    item.append(remove);
+  }
+  return item;
+}
+async function loadRoles(success='') {
+  if (!isOwner || $('rolesPanel').hidden) return;
+  const current=++roleRequest;
+  $('roleAdd').disabled=true;
+  msg('roleMessage','');
+  $('peopleInfo').classList.toggle('positive',!!success);
+  txt('peopleInfo',success || 'Đang tải danh sách quản trị viên…');
+  try {
+    const data=await api('roles');
+    if (current!==roleRequest) return;
+    accountOwner=data.owner;
+    const list=$('peopleList');
+    list.replaceChildren(person(data.owner,'Quản lý đặt bàn và phân quyền',true));
+    for (const user of data.admins) {
+      list.append(person(user.email,user.linked?'Quản trị viên · Đã đăng nhập':'Đã cấp quyền · Chờ đăng nhập lại'));
+    }
+    $('roleAdd').disabled=false;
+    if (!success) txt('peopleInfo',data.admins.length ?
+      data.admins.length+' quản trị viên ngoài chủ quán':'Hiện chỉ chủ quán có quyền quản trị.');
+  } catch(e) {
+    if (current!==roleRequest) return;
+    $('peopleList').replaceChildren();
+    txt('peopleInfo',success);
+    msg('roleMessage',say(e)+' Hãy bấm Làm mới để kiểm tra danh sách.');
+  }
+}
+async function commitRole() {
+  if (!isOwner || roleSaving || !permissionEdit) return;
+  const edit=permissionEdit;
+  const current=roleRequest;
+  roleSaving=true;
+  $('roleCancel').disabled=$('roleCommit').disabled=true;
+  txt('roleCommit','Đang lưu…');
+  msg('roleMessage','');
+  try {
+    await api('roles',edit);
+    if (current!==roleRequest) return;
+    resetRoleEdit(); $('roleForm').reset();
+    await loadRoles(edit.action==='grant'?
+      'Đã cấp quyền cho '+edit.email+'. Người này cần tải lại trang bằng đúng tài khoản.':
+      'Đã thu hồi quyền quản trị của '+edit.email+'.');
+  } catch(e) {
+    if (current!==roleRequest) return;
+    resetRoleEdit();
+    await loadRoles();
+    if (!$('rolesPanel').hidden) msg('roleMessage',say(e));
+  } finally {
+    roleSaving=false;
+    if (current!==roleRequest && !$('rolesPanel').hidden && permissionEdit===edit) resetRoleEdit();
+  }
+}
+function renderAdmin() {
+  const filterDay=$('adminDate').value, filterStatus=$('adminStatus').value;
+  const list=adminData.filter(r=>(!filterDay || r.date===filterDay) && (!filterStatus || r.status===filterStatus))
+    .sort((a,b)=>(a.date+a.time+a.table).localeCompare(b.date+b.time+b.table));
+  txt('adminInfo',list.length?list.length+' yêu cầu · '+list.filter(x=>x.status===pending).length+' chờ xác nhận':'Chưa có yêu cầu đặt bàn phù hợp.');
+  const container=$('adminBookings');
+  container.replaceChildren();
+  $('export').disabled=!list.length;
+  $('clearDemo').disabled=!adminData.length;
+  for (const r of list) {
+    const row=node('article',null,'admin-row');
+    const info=node('div'), h=node('h3',r.name);
+    const tag=node('span',r.status,'pill '+(r.status===confirmed?'confirmed':r.status===cancelled?'cancelled':''));
+    h.append(tag); info.append(h);
+    info.append(node('p',formatDay(r.date)+' · '+range(r.time)+' · '+r.guests+' khách · '+r.table+' · '+r.area));
+    info.append(node('p',r.phone+' · '+r.id,'extra'));
+    info.append(node('p','Nguồn khách · '+r.social+' / Đăng ký thẻ · '+r.member,'extra'));
+    if (r.note) info.append(node('p','Ghi chú · '+r.note,'extra'));
+    row.append(info);
+    const actions=node('div',null,'row-actions');
+    if (r.status===pending) {
+      const ok=node('button','Xác nhận','primary');
+      ok.onclick=()=>changeStatus(r,confirmed); actions.append(ok);
+    }
+    if(r.status!==cancelled) {
+      const cancel=node('button','Hủy bàn','danger');
+      cancel.onclick=()=>changeStatus(r,cancelled); actions.append(cancel);
+    }
+    row.append(actions); container.append(row);
+  }
+  return list;
+}
+async function loadAdmin() {
+  const token=++adminLoad;
+  msg('adminAlert','');
+  txt('adminInfo','Đang tải danh sách…'); $('export').disabled=true;
+  try {
+    const data=server?(await api('admin')).rows:localList();
+    if (token!==adminLoad) return;
+    adminData=data; renderAdmin();
+  } catch(e) {
+    if (token!==adminLoad) return;
+    adminData=[]; renderAdmin(); txt('adminInfo',''); msg('adminAlert',say(e));
+  }
+}
+async function changeStatus(r,status) {
+  if (status===cancelled && !confirm('Hủy yêu cầu '+r.id+' và mở lại bàn '+r.table+'?')) return;
+  try {
+    if (server) await api('admin',{id:r.id,status});
+    else await writeLocal(list=>{
+      const current=list.find(x=>x.id===r.id);
+      if (!current || current.status===cancelled) throw err('Yêu cầu không còn hiệu lực.');
+      current.status=status;
+    });
+    await loadAdmin();
+  } catch(e) {
+    if (e.code===403) { adminData=[]; renderAdmin(); }
+    msg('adminAlert',say(e));
+  }
+}
+function exportCSV() {
+  const list=renderAdmin();
+  const values=[['Mã','Tên','Điện thoại','Ngày','Giờ','Khách','Bàn','Khu vực','Trạng thái','Nguồn','Thành viên','Ghi chú'],
+    ...list.map(x=>[x.id,x.name,x.phone,x.date,x.time,x.guests,x.table,x.area,x.status,x.social,x.member,x.note])];
+  const field=v=>{
+    let val=String(v==null?'':v);
+    if (/^\s*[=+\-@]/.test(val) || /^[\t\r\n]/.test(val)) val="'"+val;
+    return '"'+val.replace(/"/g,'""')+'"';
+  };
+  const csv='\ufeff'+values.map(r=>r.map(field).join(',')).join('\r\n');
+  const a=node('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='ti-rang-dat-ban.csv'; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+function viewAdmin(value) {
+  if ((value && !adminAllowed) || saving || adminOpen===value) return;
+  adminOpen=value;
+  ++syncId;
+  show('adminView',value); show('customerView',!value);
+  $(value?'adminTab':'customerTab').setAttribute('aria-current','page');
+  $(value?'customerTab':'adminTab').removeAttribute('aria-current');
+  document.body.classList.toggle('choosing',!value && step===1);
+  window.scrollTo(0,0);
+  if (value) {
+    if (step===3) { setStep(1,false); $('receiptBody').replaceChildren(); }
+    loadAdmin();
+  } else {
+    closeRoles();
+    ++adminLoad; $('adminBookings').replaceChildren(); adminData=[];
+    refresh(true);
+  }
+}
+function changeSchedule() {
+  selected=''; notice=''; attempt=null; renderTimes(); renderMap();
+}
+function changeDay() {
+  if (day()===loadedDay && !loadError && day()) return;
+  firstAvailableTime(time); changeSchedule(); refresh();
+}
+function updateGuests(change) {
+  $('guests').value=Math.min(70,Math.max(1,(Number.isInteger(qty())?qty():1)+change));
+  changeSchedule();
+}
+function tick() {
+  if (document.hidden || saving || step===3 || adminOpen) return;
+  $('date').min=today();
+  if (step===1) renderTimes();
+  if (step!==2 || !attempt) refresh(true);
+}
+function init() {
+  setupLocal();
+  show('adminTab',adminAllowed); show('clearDemo',!server);
+  show('rolesToggle',isOwner);
+  const isManager=server && document.documentElement.dataset.role==='manager';
+  show('leaveAdmin',isManager);
+  if (isManager) on('leaveAdmin','click',async()=>{
+    if (!confirm('Rời quyền quản trị đặt bàn của chính bạn? Bạn sẽ mất quyền xem và xử lý đơn cho đến khi chủ quán cấp lại. Thao tác này giữ nguyên tài khoản ChatGPT, quyền sở hữu dự án và các đơn hiện có.')) return;
+    $('leaveAdmin').disabled=true;
+    try {
+      await api('leave',{action:'leave'});
+      $('adminView').hidden=true;
+      location.reload();
+    } catch (e) {
+      $('leaveAdmin').disabled=false;
+      msg('adminAlert',say(e));
+    }
+  });
+  show('export',isOwner || !server);
+  if (isOwner) {
+    on('rolesToggle','click',()=>{
+      if (!$('rolesPanel').hidden) return closeRoles();
+      $('rolesToggle').setAttribute('aria-expanded','true');
+      show('rolesPanel',true);
+      loadRoles();
+    });
+    on('roleForm','submit',e=>{
+      e.preventDefault();
+      askRoleChange('grant',$('roleEmail').value.trim().toLowerCase());
+    });
+    on('roleCancel','click',()=>{resetRoleEdit(); $('roleEmail').focus();});
+    on('roleCommit','click',commitRole);
+  }
+  if (!server) txt('send','Lưu phiếu đặt thử');
+  initMap(); initialDay();
+  on('date','click',()=>{try { if ($('date').showPicker) $('date').showPicker(); } catch (_) {}});
+  on('date','input',changeDay); on('date','change',changeDay);
+  on('less','click',()=>updateGuests(-1)); on('more','click',()=>updateGuests(1));
+  on('guests','input',changeSchedule);
+  on('guests','change',()=>{if (validQty()) $('guests').value=qty();});
+  on('areaPref','change',()=>{
+    if (selected && !matches(selectedTable())) selected='';
+    notice=''; renderMap();
+  });
+  on('periods','click',e=>{
+    const b=e.target.closest('button');
+    if (!b || b.disabled || period===Number(b.dataset.period)) return;
+    period=Number(b.dataset.period);
+    time=periods[period].find(t=>future(t))||'';
+    changeSchedule();
+  });
+  on('time','click',e=>{
+    const b=e.target.closest('button');
+    if (!b || b.disabled || time===b.dataset.time) return;
+    time=b.dataset.time; changeSchedule();
+  });
+  on('floorPlan','click',e=>{
+    const b=e.target.closest('button');
+    if (b && !b.disabled) chooseTable(b.dataset.id);
+  });
+  on('retry','click',()=>refresh());
+  on('next','click',proceed); on('mobNext','click',proceed);
+  on('back','click',()=>{
+    setStep(1); refresh(true);
+    if (selected) rowByTable.get(selected).b.scrollIntoView({block:'center'});
+  });
+  on('detailStep','submit',submitBooking);
+  on('detailStep','input',e=>{e.target.removeAttribute('aria-invalid'); msg('formAlert','');});
+  on('again','click',()=>{
+    $('receiptBody').replaceChildren();
+    if (!future(time)) initialDay();
+    setStep(1); renderTimes(); refresh();
+    $('map').scrollIntoView({block:'start'});
+  });
+  on('customerTab','click',()=>{
+    if (adminOpen) viewAdmin(false);
+    else if (step===3) { setStep(1); renderTimes(); refresh(); }
+    else if (step===2 && !saving) { setStep(1); refresh(true); }
+  });
+  on('adminTab','click',()=>viewAdmin(true));
+  on('refresh','click',()=>{
+    loadAdmin();
+    if (isOwner && !roleSaving && !permissionEdit) loadRoles();
+  }); on('adminStatus','change',renderAdmin);
+  on('adminDate','change',renderAdmin); on('export','click',exportCSV);
+  on('clearDemo','click',async()=>{
+    if (server || !confirm('Xóa toàn bộ dữ liệu đặt thử trên trình duyệt này?')) return;
+    try { await writeLocal(list=>{list.length=0;}); await loadAdmin(); }
+    catch(e) { msg('adminAlert',say(e)); }
+  });
+  window.addEventListener('storage',e=>{
+    if (!server && (e.key===key || !e.key)) adminOpen?loadAdmin():refresh(true);
+  });
+  window.addEventListener('resize',()=>{
+    clearTimeout(timeoutId);
+    timeoutId=setTimeout(()=>{ if(step===1) renderTimes(); },120);
+  });
+  document.addEventListener('visibilitychange',()=>{if (!document.hidden) adminOpen?loadAdmin():tick();});
+  window.addEventListener('pageshow',e=>{if(e.persisted) tick();});
+  setInterval(tick,20000);
+  setStep(1,false); renderTimes(); refresh(); show('customerView',true); show('boot',false);
+}
+try { init(); } catch(e) {
+  msg('boot','Không mở được sơ đồ. Hãy dùng đường dẫn đặt bàn trong Safari hoặc Chrome rồi tải lại trang.');
+  console.error(e);
+}
+})();
+</script>
+</body></html>
