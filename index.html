@@ -295,6 +295,14 @@ footer span{margin:0 5px}
 #nextDay{margin-left:8px;font-weight:600;color:var(--brown);text-decoration:underline;text-underline-offset:3px}
 
 #adminView .page-title{flex-wrap:wrap}
+#loginDialog{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--paper);color:var(--ink);width:min(390px,calc(100% - 32px));box-shadow:0 20px 50px #39271f40}
+#loginDialog::backdrop{background:#39271f99}
+#loginDialog h2{font-size:1.4rem;margin-bottom:6px}
+#loginDialog .login-sub{color:var(--sub);font-size:.9rem;margin-bottom:18px}
+#loginDialog .login-field+.login-field{margin-top:14px}
+#loginDialog .login-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+#loginDialog .login-actions .primary{width:auto}
+#loginAlert{margin-top:14px}
 .admin-tools,.person,.role-entry,.role-confirm,.role-buttons{display:flex;align-items:center;gap:10px}
 .admin-tools,.role-buttons{flex-wrap:wrap}
 #rolesToggle[aria-expanded=true]{background:var(--brown);color:white}
@@ -367,7 +375,8 @@ footer span{margin:0 5px}
     </div>
     <nav aria-label="Chế độ">
       <button id="customerTab" aria-current="page"><svg class="i"><use href="#i-cal"/></svg>Đặt bàn</button>
-      <button id="adminTab"><svg class="i"><use href="#i-grid"/></svg>Quản trị</button>
+      <button id="adminTab" hidden><svg class="i"><use href="#i-grid"/></svg>Quản trị</button>
+      <button id="loginTab"><svg class="i"><use href="#i-users"/></svg>Đăng nhập</button>
     </nav>
     <a class="hotline" href="tel:0866936820" aria-label="Gọi Ti-răng 086 693 6820"><svg class="i"><use href="#i-phone"/></svg><span>086 693 6820</span></a>
   </div>
@@ -550,6 +559,7 @@ footer span{margin:0 5px}
         <button class="light" id="rolesToggle" aria-expanded="false" aria-controls="rolesPanel" hidden><svg class="i"><use href="#i-users"/></svg>Phân quyền</button>
         <button class="light" id="leaveAdmin" hidden>Rời quản trị</button>
         <button class="light" id="refresh">Làm mới</button>
+        <button class="light" id="logout" hidden>Đăng xuất</button>
       </div>
     </div>
     <section class="panel" id="rolesPanel" aria-labelledby="rolesTitle" hidden>
@@ -589,6 +599,21 @@ footer span{margin:0 5px}
     </div>
   </section>
 </main>
+<dialog id="loginDialog" aria-labelledby="loginTitle">
+  <form id="loginForm" autocomplete="off">
+    <h2 id="loginTitle">Đăng nhập quản trị</h2>
+    <p class="login-sub">Chỉ dành cho chủ quán và nhân viên được cấp tài khoản.</p>
+    <div class="login-field"><label for="loginUser">Tài khoản</label>
+      <input id="loginUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="login-field"><label for="loginPass">Mật khẩu</label>
+      <input id="loginPass" type="password" autocomplete="current-password" required></div>
+    <p id="loginAlert" class="alert" role="alert" hidden></p>
+    <div class="login-actions">
+      <button type="button" class="light" id="loginCancel">Hủy</button>
+      <button type="submit" class="primary">Đăng nhập</button>
+    </div>
+  </form>
+</dialog>
 <footer class="wrap">TI-RĂNG CAFE &amp; BRUNCH <span>·</span> PHỐ CỔ HÀ NỘI</footer>
 
 <script type="application/json" id="cafe">
@@ -618,7 +643,11 @@ const node = (tag, content, cls) => {
   return el;
 };
 const server = document.documentElement.dataset.service === 'server';
-const adminAllowed = !server || document.documentElement.dataset.admin === 'yes';
+// Đăng nhập quản trị (bản HTML tĩnh): đúng tài khoản mới thấy module quản trị.
+const ADMIN_USER='admin', ADMIN_PASS='321', authKey='tirang_admin_auth';
+let authed=false;
+try { authed=sessionStorage.getItem(authKey)==='1'; } catch (_) {}
+let adminAllowed = server ? document.documentElement.dataset.admin === 'yes' : authed;
 const isOwner = server && document.documentElement.dataset.role === 'owner';
 const cafe = JSON.parse($('cafe').textContent);
 const tables = [];
@@ -1165,6 +1194,41 @@ function exportCSV() {
   a.download='ti-rang-dat-ban.csv'; document.body.append(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
+function syncAuth() {
+  show('adminTab',adminAllowed);
+  show('loginTab',!server && !adminAllowed);
+  show('logout',!server && adminAllowed);
+}
+function openLogin() {
+  const d=$('loginDialog');
+  $('loginForm').reset(); msg('loginAlert','');
+  if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open','');
+  $('loginUser').focus();
+}
+function closeLogin() {
+  const d=$('loginDialog');
+  if (d.close) d.close(); else d.removeAttribute('open');
+  $('loginForm').reset(); msg('loginAlert','');
+}
+function login(e) {
+  e.preventDefault();
+  const user=$('loginUser').value.trim().toLowerCase(), pass=$('loginPass').value;
+  if (user!==ADMIN_USER || pass!==ADMIN_PASS) {
+    msg('loginAlert','Sai tài khoản hoặc mật khẩu.');
+    $('loginPass').value=''; $('loginPass').focus();
+    return;
+  }
+  adminAllowed=true;
+  try { sessionStorage.setItem(authKey,'1'); } catch (_) {}
+  closeLogin(); syncAuth(); viewAdmin(true);
+}
+function logout() {
+  if (saving) return;
+  adminAllowed=false;
+  try { sessionStorage.removeItem(authKey); } catch (_) {}
+  if (adminOpen) viewAdmin(false);
+  syncAuth();
+}
 function viewAdmin(value) {
   if ((value && !adminAllowed) || saving || adminOpen===value) return;
   adminOpen=value;
@@ -1202,7 +1266,7 @@ function tick() {
 }
 function init() {
   setupLocal();
-  show('adminTab',adminAllowed); show('clearDemo',!server);
+  syncAuth(); show('clearDemo',!server);
   show('rolesToggle',isOwner);
   const isManager=server && document.documentElement.dataset.role==='manager';
   show('leaveAdmin',isManager);
@@ -1280,6 +1344,8 @@ function init() {
     else if (step===2 && !saving) { setStep(1); refresh(true); }
   });
   on('adminTab','click',()=>viewAdmin(true));
+  on('loginTab','click',openLogin); on('loginCancel','click',closeLogin);
+  on('loginForm','submit',login); on('logout','click',logout);
   on('refresh','click',()=>{
     loadAdmin();
     if (isOwner && !roleSaving && !permissionEdit) loadRoles();
